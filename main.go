@@ -102,10 +102,10 @@ func run(addr, name string, src oauth2.TokenSource) {
 				x := float32(r.Intn(2 * *jumpRadius) - *jumpRadius)
 				z := float32(r.Intn(2 * *jumpRadius) - *jumpRadius)
 				_ = conn.WritePacket(&packet.MovePlayer{
-					Position:      mgl32.Vec3{x, 150, z},
-					Mode:          packet.MoveModeTeleport,
-					TeleportCause: packet.TeleportCauseCommand,
-					OnGround:      true,
+					EntityRuntimeID: conn.GameData().EntityRuntimeID,
+					Position:        mgl32.Vec3{x, 150, z},
+					Mode:            packet.MoveModeTeleport,
+					OnGround:        true,
 				})
 			}
 		}()
@@ -124,9 +124,10 @@ func run(addr, name string, src oauth2.TokenSource) {
 				x += float32(r.Float64()*0.2 - 0.1)
 				z += float32(r.Float64()*0.2 - 0.1)
 				_ = conn.WritePacket(&packet.MovePlayer{
-					Position: mgl32.Vec3{x, 70, z},
-					Mode:     packet.MoveModeNormal,
-					OnGround: true,
+					EntityRuntimeID: conn.GameData().EntityRuntimeID,
+					Position:        mgl32.Vec3{x, 70, z},
+					Mode:            packet.MoveModeNormal,
+					OnGround:        true,
 				})
 				time.Sleep(interval)
 			}
